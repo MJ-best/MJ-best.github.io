@@ -1857,5 +1857,433 @@
   "shots": [],
   "cover": "arch",
   "auto_added": true
+ },
+ {
+  "id": "digital-gallery",
+  "slug": "digital-gallery",
+  "title": "Memoria (Digital Gallery)",
+  "cat": "photo",
+  "pattern": "local-server",
+  "platform": "macOS · iOS · iPadOS",
+  "summary": "사진 폴더를 EXIF 시간 정보로 챕터와 전시 씬으로 자동 구성하고, 단일 HTML 전시관으로 내보내는 Apple 네이티브 앱입니다.",
+  "problem": "사진은 앨범에 쌓아 두기만 하면 이야기가 드러나지 않고, 전시 형태로 만들려면 직접 웹페이지를 디자인해야 합니다. 폴더만 고르면 시간순 챕터, 조명 분위기, 씬 구성까지 초안을 만들어 주도록 했습니다.",
+  "features": [
+   "촬영 시각 간격으로 사진·영상을 챕터로 묶고 챕터별 씬을 자동 추천",
+   "Cover, Spotlight, HorizontalTrack, PinnedStory, VideoMoment, Ending 6종 씬 모델",
+   "촬영 시간대에 따라 WarmPaper, SoftDim, DarkRoom 조명 분위기 자동 지정",
+   "5종 디자인 테마 전환과 최대 2048px 리사이즈를 거친 단일 HTML 내보내기",
+   "SwiftUI 편집기에서 씬 텍스트, 사진, 오디오를 수정하고 iCloud .gallery 패키지로 저장"
+  ],
+  "stack": [
+   "Rust",
+   "UniFFI",
+   "SwiftUI",
+   "WKWebView",
+   "chrono",
+   "image crate",
+   "iCloud Drive",
+   "XcodeGen"
+  ],
+  "flow": [
+   {
+    "title": "미디어 스캔",
+    "detail": "폴더의 이미지, 영상, 오디오를 훑어 크기, 촬영 시각, 카메라 모델을 ScannedAsset으로 수집합니다.",
+    "file": "crates/gallery-media/src/scanner.rs"
+   },
+   {
+    "title": "시간 기반 챕터 분할",
+    "detail": "연속한 두 사진의 촬영 간격이 기준 시간 이상이거나 날짜가 바뀌고 2시간 이상 벌어지면 새 챕터를 시작합니다.",
+    "file": "crates/gallery-media/src/curator.rs"
+   },
+   {
+    "title": "씬 추천",
+    "detail": "챕터의 사진 수와 가로·세로 비율에 따라 Spotlight, PinnedStory, HorizontalTrack을 고르고 평균 촬영 시각으로 조명 분위기를 정합니다.",
+    "file": "crates/gallery-media/src/curator.rs"
+   },
+   {
+    "title": "매니페스트 편집",
+    "detail": "UniFFI로 노출한 함수들이 매니페스트 JSON을 받아 씬 텍스트, 항목, 오디오를 수정한 요약을 돌려줍니다.",
+    "file": "crates/gallery-ffi/src/lib.rs"
+   },
+   {
+    "title": "라이브 미리보기",
+    "detail": "SwiftUI가 Rust 결과를 WKWebView에 반영하고 .gallery 패키지를 iCloud와 동기화합니다.",
+    "file": "apps/apple/Sources/GalleryBridge/GalleryStore.swift"
+   },
+   {
+    "title": "단일 HTML 내보내기",
+    "detail": "이미지를 EXIF 회전 보정 후 최대 2048px로 줄여 템플릿에 포함한 하나의 HTML로 만듭니다.",
+    "file": "crates/gallery-export/src/exporter.rs"
+   }
+  ],
+  "hard_part": "촬영 시각이 없는 사진이나 카메라 기본 파일명(IMG_, DSC_ 등)이 섞여도 어색한 초안이 나오지 않아야 했습니다. 시각이 없으면 챕터 인덱스로 분위기를 순환시키고, 기본 파일명은 캡션에서 제외하도록 처리했습니다.",
+  "numbers": [
+   "전시 씬 종류 6개 (Cover, Spotlight, HorizontalTrack, PinnedStory, VideoMoment, Ending)",
+   "UniFFI로 Swift에 노출한 함수 17개",
+   "디자인 테마 5종, 내보내기 이미지 최대 변 2048px"
+  ],
+  "backend": "별도 서버 없이 기기 안의 Rust 코어가 모든 처리를 하고, 저장과 동기화는 iCloud Drive의 .gallery 패키지를 사용합니다.",
+  "arch": {
+   "nodes": [
+    {
+     "id": "ui",
+     "label": "SwiftUI 앱",
+     "sub": "편집기 · 미리보기"
+    },
+    {
+     "id": "ffi",
+     "label": "UniFFI",
+     "sub": "Swift 바인딩"
+    },
+    {
+     "id": "core",
+     "label": "gallery-core",
+     "sub": "씬 · 테마 모델"
+    },
+    {
+     "id": "media",
+     "label": "gallery-media",
+     "sub": "스캔 · 큐레이션"
+    },
+    {
+     "id": "export",
+     "label": "gallery-export",
+     "sub": "단일 HTML"
+    },
+    {
+     "id": "icloud",
+     "label": "iCloud Drive",
+     "sub": ".gallery 패키지"
+    }
+   ],
+   "edges": [
+    {
+     "from": "ui",
+     "to": "ffi",
+     "label": "함수 호출"
+    },
+    {
+     "from": "ffi",
+     "to": "media",
+     "label": "폴더 스캔"
+    },
+    {
+     "from": "ffi",
+     "to": "export",
+     "label": "내보내기"
+    },
+    {
+     "from": "media",
+     "to": "core",
+     "label": "매니페스트 생성"
+    },
+    {
+     "from": "ui",
+     "to": "icloud",
+     "label": "저장 · 동기화"
+    }
+   ]
+  },
+  "snippet": {
+   "file": "crates/gallery-media/src/curator.rs",
+   "lang": "rust",
+   "caption": "연속한 사진의 촬영 간격을 비교해 새 챕터를 시작할지 결정하는 부분입니다.",
+   "code": "    for asset in visual {\n        let should_split = match chapters.last().and_then(|c| c.last()) {\n            None => true,\n            Some(prev) => match (prev.taken_at, asset.taken_at) {\n                (Some(t1), Some(t2)) => {\n                    let diff = t2.signed_duration_since(t1);\n                    diff >= gap || (t1.date() != t2.date() && diff >= Duration::hours(2))\n                }\n                _ => false,\n            },\n        };\n\n        if should_split {\n            chapters.push(vec![asset]);\n        } else if let Some(last) = chapters.last_mut() {\n            last.push(asset);\n        }\n    }"
+  },
+  "year": "2026",
+  "source": {
+   "repo": "digital-gallery"
+  },
+  "private": false,
+  "repo_base": "https://github.com/MJ-best/digital-gallery/blob/main/",
+  "links": [
+   {
+    "label": "GitHub",
+    "url": "https://github.com/MJ-best/digital-gallery"
+   }
+  ],
+  "shots": [],
+  "cover": "arch",
+  "auto_added": true
+ },
+ {
+  "id": "dbd-plasma-diagnostics",
+  "slug": "dbd-plasma-diagnostics",
+  "title": "DBD Plasma Diagnostics",
+  "cat": "study",
+  "pattern": "local-server",
+  "platform": "Python · CLI · Streamlit",
+  "summary": "대기압 DBD 플라즈마의 전압·전류 파형에서 전기적 특성을 추출하고 유전체 표면 손상을 머신러닝으로 예측하는 석사 학위논문 분석 패키지입니다.",
+  "problem": "논문의 원본 노트북은 스케일링 누수, 지표 평균 방식 혼용, 항복전압 정의 오류가 있어 재현과 검증이 어려웠습니다. 이를 재사용 가능한 코드와 검증된 평가 방식으로 정리했습니다.",
+  "features": [
+   "리사주(Q-V) 곡선의 두 구간 직선 피팅으로 C_total, C_dielectric, 연소 전압, 주기당 에너지를 계산합니다.",
+   "방전 펄스 검출과 전자 밀도·전자 온도 같은 플라즈마 물리량을 계산합니다.",
+   "extract, simulate, analyse, train, predict의 5개 CLI 명령을 제공합니다.",
+   "장치 단위 hold-out과 장치별 기준선 정규화로 누수 없는 손상 분류 평가를 수행합니다.",
+   "Streamlit 앱과 회로 시뮬레이터 HTML로 결과를 확인할 수 있습니다."
+  ],
+  "stack": [
+   "Python",
+   "NumPy",
+   "SciPy",
+   "pandas",
+   "scikit-learn",
+   "joblib",
+   "Streamlit",
+   "pytest",
+   "GitHub Actions"
+  ],
+  "flow": [
+   {
+    "title": "파형 입력",
+    "detail": "오실로스코프 CSV 캡처를 읽어 전압·전류 파형 객체로 만듭니다.",
+    "file": "src/dbd_diagnostics/io.py"
+   },
+   {
+    "title": "리사주 분석",
+    "detail": "전압 극값으로 주기를 상승·하강 가지로 나누고 가지마다 두 구간 직선을 피팅해 커패시턴스와 연소 전압을 구합니다.",
+    "file": "src/dbd_diagnostics/lissajous.py"
+   },
+   {
+    "title": "방전 펄스 통계",
+    "detail": "변위 전류를 제거한 방전 전류에서 노이즈 기반 임계값으로 펄스를 검출합니다.",
+    "file": "src/dbd_diagnostics/discharge.py"
+   },
+   {
+    "title": "특징 추출",
+    "detail": "주기별로 전기·플라즈마 물리량을 계산해 14개 입력 특징 표를 만듭니다.",
+    "file": "src/dbd_diagnostics/features.py"
+   },
+   {
+    "title": "분류 학습·평가",
+    "detail": "스케일러를 파이프라인 안에 넣고 장치 단위 leave-one-group-out으로 6개 모델을 평가합니다.",
+    "file": "src/dbd_diagnostics/ml.py"
+   },
+   {
+    "title": "예측 제공",
+    "detail": "학습된 번들을 저장해 CLI와 웹 앱에서 새 캡처의 손상 여부를 예측합니다.",
+    "file": "src/dbd_diagnostics/cli.py"
+   }
+  ],
+  "hard_part": "리사주 곡선에서 방전 시작점을 찾는 일이 가장 까다로웠습니다. 누적합으로 모든 분할점의 잔차제곱합을 O(n)에 계산해 최적 분할점을 찾고, 논문의 항복전압 식이 항등적으로 최대 인가전압이 되는 문제를 확인해 연소 전압을 별도로 정의했습니다.",
+  "numbers": [
+   "논문 Table 4의 입력 특징 14개를 사용합니다.",
+   "비교 분류 모델은 LR, DT, RF, GB, SVM, kNN 6종입니다.",
+   "pytest 테스트 함수 27개를 Python 3.10과 3.13에서 CI로 실행합니다."
+  ],
+  "backend": "사용자 컴퓨터에서 Python 패키지, CLI, 로컬 Streamlit 앱으로 실행되며 별도 서버는 없습니다.",
+  "arch": {
+   "nodes": [
+    {
+     "id": "wave",
+     "label": "파형 CSV",
+     "sub": "V·I 캡처"
+    },
+    {
+     "id": "lis",
+     "label": "리사주 분석",
+     "sub": "Q-V 피팅"
+    },
+    {
+     "id": "feat",
+     "label": "특징 추출",
+     "sub": "14개 특징"
+    },
+    {
+     "id": "ml",
+     "label": "ML 분류",
+     "sub": "scikit-learn"
+    },
+    {
+     "id": "ui",
+     "label": "CLI·Streamlit",
+     "sub": "로컬 실행"
+    }
+   ],
+   "edges": [
+    {
+     "from": "wave",
+     "to": "lis",
+     "label": "주기 분할"
+    },
+    {
+     "from": "lis",
+     "to": "feat",
+     "label": "C, U_b, E"
+    },
+    {
+     "from": "wave",
+     "to": "feat",
+     "label": "펄스 통계"
+    },
+    {
+     "from": "feat",
+     "to": "ml",
+     "label": "특징 표"
+    },
+    {
+     "from": "ml",
+     "to": "ui",
+     "label": "모델 번들"
+    }
+   ]
+  },
+  "snippet": {
+   "file": "src/dbd_diagnostics/lissajous.py",
+   "lang": "python",
+   "caption": "누적합으로 모든 분할점의 두 직선 피팅 잔차를 O(n)에 계산해 방전 시작점을 찾습니다.",
+   "code": "    def sse_from(c, k):\n        m, sx, sy, sxx, sxy, syy = (v[k] for v in c)\n        vx = sxx - sx * sx / m\n        if vx <= 0:\n            return np.inf\n        cxy = sxy - sx * sy / m\n        vy = syy - sy * sy / m\n        return vy - cxy * cxy / vx\n\n    cf = cums(x, y)\n    cb = cums(x[::-1], y[::-1])\n    best, best_k = np.inf, lo\n    for k in range(lo, hi):\n        s = sse_from(cf, k - 1) + sse_from(cb, n - k - 1)\n        if s < best:\n            best, best_k = s, k\n    return best_k"
+  },
+  "year": "2026",
+  "source": {
+   "repo": "ms-thesis-dbd-plasma-diagnostics"
+  },
+  "private": false,
+  "repo_base": "https://github.com/MJ-best/ms-thesis-dbd-plasma-diagnostics/blob/main/",
+  "links": [
+   {
+    "label": "GitHub",
+    "url": "https://github.com/MJ-best/ms-thesis-dbd-plasma-diagnostics"
+   }
+  ],
+  "shots": [],
+  "cover": "arch",
+  "auto_added": true
+ },
+ {
+  "id": "who-scratch-my-car-privacy",
+  "slug": "who-scratch-my-car-privacy",
+  "title": "Who Scratch My Car 개인정보 처리방침",
+  "cat": "service",
+  "pattern": "static",
+  "platform": "Web",
+  "summary": "macOS·iPadOS 앱 Who Scratch My Car의 개인정보 처리방침을 한국어와 영어로 공개하는 단일 정적 페이지입니다.",
+  "problem": "앱 스토어 심사와 사용자 신뢰를 위해 공개 URL의 개인정보 처리방침이 필요합니다. 앱 내부 처리와 배포 웹사이트의 데이터 수집 범위를 구분해 명확히 알려야 합니다.",
+  "features": [
+   "앱은 계정과 분석 수집 없이 기기 내에서만 처리한다는 점을 명시합니다.",
+   "배포 웹사이트의 Firebase 저장 항목(이메일, 기기 정보, 문의 내용)을 따로 설명합니다.",
+   "보관 기간과 열람·삭제 요청 경로를 안내합니다.",
+   "한국어 본문과 영어 요약을 함께 제공합니다.",
+   "라이트/다크 모드를 지원하는 반응형 레이아웃입니다."
+  ],
+  "stack": [
+   "HTML",
+   "CSS",
+   "GitHub Pages"
+  ],
+  "flow": [
+   {
+    "title": "앱 처리 범위 고지",
+    "detail": "사진, 영상, 음성, 번호판 판독 결과가 기기에서만 처리되고 외부로 전송되지 않는다고 설명합니다.",
+    "file": "index.html"
+   },
+   {
+    "title": "웹사이트 수집 항목 구분",
+    "detail": "출시 알림과 문의 양식으로 받는 정보를 Google Firebase 저장 대상으로 분리해 안내합니다.",
+    "file": "index.html"
+   },
+   {
+    "title": "보관 및 삭제 요청",
+    "detail": "보관 목적을 밝히고 공식 고객 지원 양식 링크로 열람·삭제 요청을 받습니다.",
+    "file": "index.html"
+   },
+   {
+    "title": "영어 요약",
+    "detail": "lang=en 섹션으로 같은 내용을 영어로 요약합니다.",
+    "file": "index.html"
+   },
+   {
+    "title": "Pages 배포",
+    "detail": "main 브랜치의 정적 파일을 GitHub Pages가 그대로 서빙합니다.",
+    "file": "README.md"
+   }
+  ],
+  "hard_part": "앱의 완전한 로컬 처리와 웹사이트의 Firebase 수집이라는 서로 다른 데이터 처리를 혼동 없이 나누어 쓰는 것입니다. 항목을 앱과 웹사이트로 분리하고, 문의 양식에 번호판이나 영상을 제출하지 말라는 주의를 덧붙였습니다.",
+  "numbers": [
+   "본문 3개 조항과 영어 요약 1개 섹션으로 구성됩니다.",
+   "저장소 파일은 index.html과 README.md 2개입니다.",
+   "지원 언어는 한국어와 영어 2개입니다."
+  ],
+  "backend": "백엔드 없이 GitHub Pages가 정적 HTML을 제공합니다.",
+  "arch": {
+   "nodes": [
+    {
+     "id": "repo",
+     "label": "GitHub 저장소",
+     "sub": "index.html"
+    },
+    {
+     "id": "pages",
+     "label": "GitHub Pages",
+     "sub": "정적 호스팅"
+    },
+    {
+     "id": "user",
+     "label": "사용자",
+     "sub": "브라우저"
+    },
+    {
+     "id": "store",
+     "label": "앱 스토어",
+     "sub": "정책 URL 링크"
+    },
+    {
+     "id": "support",
+     "label": "지원 사이트",
+     "sub": "Vercel 문의 양식"
+    }
+   ],
+   "edges": [
+    {
+     "from": "repo",
+     "to": "pages",
+     "label": "배포"
+    },
+    {
+     "from": "pages",
+     "to": "user",
+     "label": "정책 제공"
+    },
+    {
+     "from": "store",
+     "to": "pages",
+     "label": "URL 참조"
+    },
+    {
+     "from": "pages",
+     "to": "support",
+     "label": "삭제 요청 링크"
+    }
+   ]
+  },
+  "snippet": {
+   "file": "index.html",
+   "lang": "html",
+   "caption": "앱과 별개인 배포 웹사이트의 데이터 수집 범위를 구분해 고지하는 조항입니다.",
+   "code": "<h2>1. Mac 및 iPad 앱</h2><p>앱에는 계정이나 로그인이 필요하지 않으며, 개발자는 앱에서 개인정보나 이용 분석 데이터를 수집하지 않습니다. 사용자가 선택한 차량 파손 사진, 블랙박스 영상, 음성 및 번호판 판독 결과는 기기에서 처리되며 개발자나 외부 서버로 전송되지 않습니다. 임시 분석 파일은 기기에 저장되고, 사용자가 내보낸 리포트와 클립은 사용자가 선택한 위치에 저장됩니다. 내보낸 파일은 사용자가 직접 삭제할 수 있습니다.</p>\n<h2>2. 공식 배포 웹사이트</h2><p>배포 웹사이트는 앱과 별개입니다. 출시 알림 신청이나 고객 문의를 제출하면 입력한 이메일 주소, 기기 및 블랙박스 정보, 문의 유형과 내용을 Google Firebase에 저장하여 알림을 보내거나 문의에 답하는 데 사용합니다. 사이트 이용 통계가 활성화된 경우 웹페이지 방문과 양식 이용 등의 이벤트를 집계합니다. 앱에서 분석한 사진이나 영상은 웹사이트에 전송되지 않습니다. 문의 양식에는 번호판, 영상 또는 민감한 정보를 제출하지 마세요.</p>\n<h2>3. 보관 및 삭제 요청</h2><p>신청 및 문의 정보는 알림 발송, 문의 처리 또는 법적 의무에 필요한 범위에서 보관합니다. 열람이나 삭제를 요청하려면 <a href=\"https://who-scratch-my-car.vercel.app/#faq\">공식 고객 지원 문의 양식</a>을 이용해 주세요.</p>"
+  },
+  "year": "2026",
+  "source": {
+   "repo": "who-scratch-my-car-privacy"
+  },
+  "private": false,
+  "repo_base": "https://github.com/MJ-best/who-scratch-my-car-privacy/blob/main/",
+  "links": [
+   {
+    "label": "데모 열기",
+    "url": "https://mj-best.github.io/who-scratch-my-car-privacy/"
+   },
+   {
+    "label": "GitHub",
+    "url": "https://github.com/MJ-best/who-scratch-my-car-privacy"
+   }
+  ],
+  "shots": [
+   {
+    "img": "who-scratch-my-car-privacy",
+    "caption": "Who Scratch My Car 개인정보 처리방침 첫 화면."
+   }
+  ],
+  "auto_added": true
  }
 ]
