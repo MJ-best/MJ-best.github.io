@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memoria (Digital Gallery) · MJ-best</title>
+<meta name="description" content="사진 폴더를 EXIF 시간 정보로 챕터와 전시 씬으로 자동 구성하고, 단일 HTML 전시관으로 내보내는 Apple 네이티브 앱입니다.">
+<meta name="naver-site-verification" content="d742928bf0bdbd59f1017ff8d26f2452638bb3cf">
+<link rel="canonical" href="https://mj-best.github.io/work/digital-gallery/">
+<meta property="og:type" content="website"><meta property="og:title" content="Memoria (Digital Gallery) · MJ-best"><meta property="og:description" content="사진 폴더를 EXIF 시간 정보로 챕터와 전시 씬으로 자동 구성하고, 단일 HTML 전시관으로 내보내는 Apple 네이티브 앱입니다."><meta property="og:url" content="https://mj-best.github.io/work/digital-gallery/">
+<meta name="theme-color" content="#f5f3ee" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#141619" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/portfolio.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><i aria-hidden="true"></i>MJ-best</a>
+<nav aria-label="주 메뉴">
+<a href="/#projects">프로젝트</a><a class="hide-s" href="/#stack">구조</a><a class="hide-s" href="/#about">작업 방식</a><a href="https://github.com/MJ-best" rel="noopener">GitHub</a>
+<button class="theme-btn" type="button" aria-label="밝게/어둡게 전환" title="밝게/어둡게 전환"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
+</nav></div></header>
+<main id="main">
+<div class="wrap">
+<nav class="crumb" aria-label="위치"><a href="/#projects">← 전체 프로젝트</a></nav>
+<header class="d-head"><div>
+<p class="eyebrow" style="margin:0">사진·카메라</p>
+<h1>Memoria (Digital Gallery)</h1>
+<p>사진 폴더를 EXIF 시간 정보로 챕터와 전시 씬으로 자동 구성하고, 단일 HTML 전시관으로 내보내는 Apple 네이티브 앱입니다.</p>
+</div><div class="btns"><a class="btn" href="https://github.com/MJ-best/digital-gallery" rel="noopener">GitHub ↗</a></div></header>
+<div class="meta"><span><b>분야</b>사진·카메라</span><span><b>플랫폼</b>macOS · iOS · iPadOS</span><span><b>기술</b>Rust · UniFFI · SwiftUI · WKWebView · chrono · image crate · iCloud Drive · XcodeGen</span></div>
+<section class="shots" aria-label="화면"><div class="cover-big"><svg viewBox="0 0 800 450" role="img" aria-label="Memoria (Digital Gallery) 구조 그림"><rect width="800" height="450" fill="var(--accent-soft)"/><rect x="30" y="175" width="124" height="100" rx="14" fill="var(--accent)" stroke="var(--accent)" stroke-width="2"/><text x="92.0" y="221" text-anchor="middle" font-family="IBM Plex Sans KR,sans-serif" font-weight="600" font-size="14" fill="var(--accent-ink)">SwiftUI 앱</text><text x="92.0" y="247" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="var(--accent-ink)">편집기</text><path d="M160 225 H178" stroke="var(--accent)" stroke-width="2.5" fill="none" stroke-dasharray="2 7" stroke-linecap="round"/><path d="M170 218 L178 225 L170 232" stroke="var(--accent)" stroke-width="2.5" fill="none"/><rect x="184" y="175" width="124" height="100" rx="14" fill="var(--card)" stroke="var(--line-2)" stroke-width="2"/><text x="246.0" y="221" text-anchor="middle" font-family="IBM Plex Sans KR,sans-serif" font-weight="600" font-size="14" fill="var(--ink)">UniFFI</text><text x="246.0" y="247" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="var(--ink-3)">Swift 바인딩</text><path d="M314 225 H332" stroke="var(--accent)" stroke-width="2.5" fill="none" stroke-dasharray="2 7" stroke-linecap="round"/><path d="M324 218 L332 225 L324 232" stroke="var(--accent)" stroke-width="2.5" fill="none"/><rect x="338" y="175" width="124" height="100" rx="14" fill="var(--card)" stroke="var(--line-2)" stroke-width="2"/><text x="400.0" y="221" text-anchor="middle" font-family="IBM Plex Sans KR,sans-serif" font-weight="600" font-size="14" fill="var(--ink)">gallery-core</text><text x="400.0" y="247" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="var(--ink-3)">씬</text><path d="M468 225 H486" stroke="var(--accent)" stroke-width="2.5" fill="none" stroke-dasharray="2 7" stroke-linecap="round"/><path d="M478 218 L486 225 L478 232" stroke="var(--accent)" stroke-width="2.5" fill="none"/><rect x="492" y="175" width="124" height="100" rx="14" fill="var(--card)" stroke="var(--line-2)" stroke-width="2"/><text x="554.0" y="221" text-anchor="middle" font-family="IBM Plex Sans KR,sans-serif" font-weight="600" font-size="14" fill="var(--ink)">gallery-media</text><text x="554.0" y="247" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="var(--ink-3)">스캔</text><path d="M622 225 H640" stroke="var(--accent)" stroke-width="2.5" fill="none" stroke-dasharray="2 7" stroke-linecap="round"/><path d="M632 218 L640 225 L632 232" stroke="var(--accent)" stroke-width="2.5" fill="none"/><rect x="646" y="175" width="124" height="100" rx="14" fill="var(--card)" stroke="var(--line-2)" stroke-width="2"/><text x="708.0" y="221" text-anchor="middle" font-family="IBM Plex Sans KR,sans-serif" font-weight="600" font-size="14" fill="var(--ink)">gallery-export</text><text x="708.0" y="247" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="var(--ink-3)">단일 HTML</text></svg></div><figcaption>저장소에 공개된 화면 이미지가 없어, 동작 원리를 그림으로 대신합니다.</figcaption></section>
+<div class="d-grid">
+<aside class="toc" aria-label="이 페이지 목차"><ol>
+<li><a href="#why">왜 만들었나</a></li><li><a href="#features">주요 기능</a></li><li><a href="#flow">어떻게 동작하나</a></li><li><a href="#code">핵심 코드</a></li><li><a href="#hard">어려웠던 점</a></li></ol></aside>
+<article>
+<section class="d-sec" id="why"><h2>왜 만들었나</h2><p>사진은 앨범에 쌓아 두기만 하면 이야기가 드러나지 않고, 전시 형태로 만들려면 직접 웹페이지를 디자인해야 합니다. 폴더만 고르면 시간순 챕터, 조명 분위기, 씬 구성까지 초안을 만들어 주도록 했습니다.</p></section>
+<section class="d-sec" id="features"><h2>주요 기능</h2><ul class="feat"><li>촬영 시각 간격으로 사진·영상을 챕터로 묶고 챕터별 씬을 자동 추천</li><li>Cover, Spotlight, HorizontalTrack, PinnedStory, VideoMoment, Ending 6종 씬 모델</li><li>촬영 시간대에 따라 WarmPaper, SoftDim, DarkRoom 조명 분위기 자동 지정</li><li>5종 디자인 테마 전환과 최대 2048px 리사이즈를 거친 단일 HTML 내보내기</li><li>SwiftUI 편집기에서 씬 텍스트, 사진, 오디오를 수정하고 iCloud .gallery 패키지로 저장</li></ul></section>
+<section class="d-sec"><h2>숫자로 보면</h2><div class="nums"><div>전시 씬 종류 6개 (Cover, Spotlight, HorizontalTrack, PinnedStory, VideoMoment, Ending)</div><div>UniFFI로 Swift에 노출한 함수 17개</div><div>디자인 테마 5종, 내보내기 이미지 최대 변 2048px</div></div></section>
+<section class="d-sec" id="flow"><h2>어떻게 동작하나</h2><ol class="flow"><li><h3>미디어 스캔</h3><p>폴더의 이미지, 영상, 오디오를 훑어 크기, 촬영 시각, 카메라 모델을 ScannedAsset으로 수집합니다.</p><a class="file" href="https://github.com/MJ-best/digital-gallery/blob/main/crates/gallery-media/src/scanner.rs" rel="noopener">crates/gallery-media/src/scanner.rs</a></li><li><h3>시간 기반 챕터 분할</h3><p>연속한 두 사진의 촬영 간격이 기준 시간 이상이거나 날짜가 바뀌고 2시간 이상 벌어지면 새 챕터를 시작합니다.</p><a class="file" href="https://github.com/MJ-best/digital-gallery/blob/main/crates/gallery-media/src/curator.rs" rel="noopener">crates/gallery-media/src/curator.rs</a></li><li><h3>씬 추천</h3><p>챕터의 사진 수와 가로·세로 비율에 따라 Spotlight, PinnedStory, HorizontalTrack을 고르고 평균 촬영 시각으로 조명 분위기를 정합니다.</p><a class="file" href="https://github.com/MJ-best/digital-gallery/blob/main/crates/gallery-media/src/curator.rs" rel="noopener">crates/gallery-media/src/curator.rs</a></li><li><h3>매니페스트 편집</h3><p>UniFFI로 노출한 함수들이 매니페스트 JSON을 받아 씬 텍스트, 항목, 오디오를 수정한 요약을 돌려줍니다.</p><a class="file" href="https://github.com/MJ-best/digital-gallery/blob/main/crates/gallery-ffi/src/lib.rs" rel="noopener">crates/gallery-ffi/src/lib.rs</a></li><li><h3>라이브 미리보기</h3><p>SwiftUI가 Rust 결과를 WKWebView에 반영하고 .gallery 패키지를 iCloud와 동기화합니다.</p><a class="file" href="https://github.com/MJ-best/digital-gallery/blob/main/apps/apple/Sources/GalleryBridge/GalleryStore.swift" rel="noopener">apps/apple/Sources/GalleryBridge/GalleryStore.swift</a></li><li><h3>단일 HTML 내보내기</h3><p>이미지를 EXIF 회전 보정 후 최대 2048px로 줄여 템플릿에 포함한 하나의 HTML로 만듭니다.</p><a class="file" href="https://github.com/MJ-best/digital-gallery/blob/main/crates/gallery-export/src/exporter.rs" rel="noopener">crates/gallery-export/src/exporter.rs</a></li></ol></section>
+<section class="d-sec" id="code"><h2>핵심 코드</h2>
+<div class="code"><div class="code-bar"><span>crates/gallery-media/src/curator.rs</span><a href="https://github.com/MJ-best/digital-gallery/blob/main/crates/gallery-media/src/curator.rs" rel="noopener">GitHub에서 보기 ↗</a></div><pre><code><span class="k">for</span> asset <span class="k">in</span> visual {
+    <span class="k">let</span> should_split = <span class="k">match</span> chapters.<span class="f">last</span>().<span class="f">and_then</span>(|c| c.<span class="f">last</span>()) {
+        <span class="k">None</span> =&gt; <span class="k">true</span>,
+        <span class="k">Some</span>(prev) =&gt; <span class="k">match</span> (prev.taken_at, asset.taken_at) {
+            (<span class="k">Some</span>(t1), <span class="k">Some</span>(t2)) =&gt; {
+                <span class="k">let</span> diff = t2.<span class="f">signed_duration_since</span>(t1);
+                diff &gt;= gap || (t1.<span class="f">date</span>() != t2.<span class="f">date</span>() &amp;&amp; diff &gt;= Duration::<span class="f">hours</span>(<span class="n">2</span>))
+            }
+            _ =&gt; <span class="k">false</span>,
+        },
+    };
+
+    <span class="k">if</span> should_split {
+        chapters.<span class="f">push</span>(vec![asset]);
+    } <span class="k">else</span> <span class="k">if</span> <span class="k">let</span> <span class="k">Some</span>(last) = chapters.<span class="f">last_mut</span>() {
+        last.<span class="f">push</span>(asset);
+    }
+}</code></pre></div>
+<p class="code-cap">연속한 사진의 촬영 간격을 비교해 새 챕터를 시작할지 결정하는 부분입니다.</p></section>
+<section class="d-sec" id="hard"><h2>어려웠던 점</h2><div class="callout">촬영 시각이 없는 사진이나 카메라 기본 파일명(IMG_, DSC_ 등)이 섞여도 어색한 초안이 나오지 않아야 했습니다. 시각이 없으면 챕터 인덱스로 분위기를 순환시키고, 기본 파일명은 캡션에서 제외하도록 처리했습니다.</div></section>
+<nav class="pager" aria-label="다른 프로젝트">
+<a href="/work/photo-organize/"><small>← 이전</small><b>Photo Organize</b></a>
+<a class="next" href="/work/dbd-plasma-diagnostics/"><small>다음 →</small><b>DBD Plasma Diagnostics</b></a></nav>
+</article></div></div>
+</main>
+<footer><div class="wrap"><span>© 2026 MJ-best · 이 사이트와 모든 데모는 GitHub Pages에서 동작합니다.</span><a href="https://github.com/MJ-best">github.com/MJ-best</a></div></footer>
+<script src="/assets/portfolio.js" defer></script>
+</body>
+</html>
